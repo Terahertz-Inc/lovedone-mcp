@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "LovedOne senior tech support MCP plugins for Cursor: Family Inbox and Soft.",
-    "version": "0.4.1",
+    "version": "0.5.0",
     "pluginRoot": "cursor-plugin"
   },
   "plugins": [
