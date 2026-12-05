@@ -30,13 +30,13 @@ The public provider directory is a separate server, `com.joinsandwich/directory`
 the family inbox for people caring for an aging parent. Each loved one gets a
 private `@lovedone.app` address for doctors, pharmacies, insurers, and
 attorneys, and every message lands in one inbox the whole family can see.
-This MCP lets an AI assistant summarize your own family's inbox and care
-records, invite family, mint provider codes, and reply to messages.
+This MCP lets an AI assistant summarize your own family's inbox, set up a
+loved one, invite family, mint provider codes, and reply to messages.
 
 - 📚 **Docs:** [docs.lovedone.app/mcp-family](https://docs.lovedone.app/mcp-family) · [inbox.lovedone.app/agents](https://inbox.lovedone.app/agents)
 - 🌐 **Endpoint:** `https://api.lovedone.app/mcp/v1` (Streamable HTTP, JSON-RPC 2.0)
 - 🔑 **MCP key:** sign in, then go to [inbox.lovedone.app/settings/mcp-keys](https://inbox.lovedone.app/settings/mcp-keys)
-- 🗂️ **Registry name:** `app.lovedone/family-inbox` (formerly `com.joinsandwich/care-circle`)
+- 🗂️ **Registry name:** `app.lovedone/family-inbox`, version 0.5.0 (formerly `com.joinsandwich/care-circle`)
 - 📄 **Listing file:** [`server.json`](server.json)
 
 ### ⚠️ Health information
@@ -106,7 +106,7 @@ Then ask: *"Summarize this week's messages in Mom's inbox and who's handling eac
 
 ### Tools
 
-Read tools are scoped to the key owner's family workspace. Write tools need
+As of server version 0.5.0. Read tools are scoped to the key owner's family workspace. Write tools need
 an owner/coordinator and OAuth `care_circle:write` when the caller is OAuth.
 
 | Tool | What it does |
@@ -117,7 +117,8 @@ an owner/coordinator and OAuth `care_circle:write` when the caller is OAuth.
 | `list_family_members` | People on the workspace: role, relationship, invite status. |
 | `list_inbox_messages` | Recent messages in one loved one's inbox (subject, sender, category, preview). May contain PHI. |
 | `get_inbox_message` | One message as plain text. May contain PHI. |
-| `list_care_events` | Recent care events, for one loved one or across the workspace. |
+| `get_onboarding_status` | Setup state: whether a family workspace exists, which loved ones and inbox addresses are set up, and next steps. |
+| `onboard_loved_one` | **Writes.** Sets up a loved one: creates the family workspace on first use and allocates their private `@lovedone.app` inbox address. Asks the user to confirm they're authorized first. |
 | `invite_family_member` | **Writes.** Invites a sibling or other family member by email (coordinator or viewer). |
 | `create_provider_code` | **Writes.** Mints a short-lived Soft provider link code for one loved one. |
 | `reply_to_inbox_message` | **Writes.** Sends a plaintext reply to a Family Inbox message. May contain PHI. |
@@ -135,7 +136,7 @@ is an agency API key or OAuth (`profile:read`, `care_circle:read`,
 - ℹ️ **Path note:** the live Soft MCP is `/mcp/vendor/v1`, not `/mcp/soft/v1` (that path is not an MCP route today). Family inbox is `/mcp/v1`, not bare `/mcp`.
 - 🔑 **MCP key:** sign in at [soft.lovedone.app](https://soft.lovedone.app), then go to Settings → MCP keys
 - 📚 **Docs:** [docs.lovedone.app/mcp-vendor](https://docs.lovedone.app/mcp-vendor) · [soft.lovedone.app/agents](https://soft.lovedone.app/agents)
-- 🗂️ **Registry name:** `app.lovedone/soft`
+- 🗂️ **Registry name:** `app.lovedone/soft`, version 0.2.1
 - 📄 **Listing file:** [`soft/server.json`](soft/server.json)
 
 A family key on this endpoint (or an agency key on the family endpoint) is
@@ -189,4 +190,4 @@ events from EHR and EVV systems into a family's care record.
 ## Links
 
 - [lovedone.app](https://lovedone.app) · [Privacy](https://lovedone.app/privacy) · [Terms](https://lovedone.app/terms)
-- Contact: hello@lovedone.app
+- Support: support@lovedone.app
